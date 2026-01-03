@@ -1,6 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { test} from '@playwright/test';
 
-test('test', async ({ page }) => {
+
+test('test', async ({ page, context }) => {
+
+  await context.tracing.start
+    ({
+      snapshot: true,
+      screenshot: true
+    });
+
   await page.goto('https://practicetestautomation.com/practice-test-login/');
   await page.getByRole('textbox', { name: 'Username' }).click();
   await page.getByRole('textbox', { name: 'Username' }).fill('student');
